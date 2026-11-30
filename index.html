@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pankaj Bhardwaj | Stock Market Analysis</title>
+    <meta name="description" content="Daily Indian market & Forex analysis by Pankaj Bhardwaj. Nifty, BankNifty, Sensex, USD/INR, EUR/USD — live setups and education.">
+
+    <!-- Meta Pixel Code -->
+    <script>
+        !function(f,b,e,v,n,t,s)
+        {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+        n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+        if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+        n.queue=[];t=b.createElement(e);t.async=!0;
+        t.src=v;s=b.getElementsByTagName(e)[0];
+        s.parentNode.insertBefore(t,s)}(window, document,'script',
+        'https://connect.facebook.net/en_US/fbevents.js');
+        fbq('init', '2078530836192856');
+        fbq('track', 'PageView');
+    </script>
+    <noscript><img height="1" width="1" style="display:none"
+        src="https://www.facebook.com/tr?id=2078530836192856&ev=PageView&noscript=1"
+    /></noscript>
+    <!-- End Meta Pixel Code -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', system-ui, sans-serif; }
+        html { scroll-behavior: smooth; }
+
+        :root {
+            --green-1: #00e676;
+            --green-2: #00c853;
+            --green-dark: #052e1e;
+            --text-dim: #8fa89b;
+            --text-mute: #6c8479;
+        }
+
+        body {
+            background:
+                radial-gradient(circle at 12% 10%, rgba(0, 200, 83, 0.14) 0%, transparent 42%),
+                radial-gradient(circle at 88% 78%, rgba(0, 230, 118, 0.10) 0%, transparent 45%),
+                linear-gradient(160deg, #030b07 0%, #061510 55%, #04100a 100%);
+            color: #eafdf3;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 18px 14px 36px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: "";
+            position: fixed; inset: 0;
+            background-image:
+                linear-gradient(rgba(0, 230, 118, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 230, 118, 0.05) 1px, transparent 1px);
+            background-size: 52px 52px;
+            pointer-events: none; z-index: 0;
+            mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%);
+            -webkit-mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%);
+        }
+
+        .landing-container {
+            max-width: 1080px;
+            width: 100%;
+            background: rgba(8, 24, 17, 0.78);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(0, 230, 118, 0.22);
+            border-radius: 30px;
+            padding: 24px 26px 28px;
+            box-shadow:
+                0 30px 70px -25px rgba(0, 0, 0, 0.9),
+                0 0 0 1px rgba(0, 230, 118, 0.08) inset,
+                0 0 100px -40px rgba(0, 230, 118, 0.35);
+            position: relative; z-index: 1;
+        }
+
+        /* ===== TOP LIVE BAR ===== */
+        .top-live-bar {
+            display: flex; align-items: center; justify-content: space-between;
+            flex-wrap: wrap; gap: 10px;
+            margin-bottom: 18px; padding-bottom: 14px;
+            border-bottom: 1px solid rgba(0, 230, 118, 0.12);
+        }
+
+        .live-badge {
+            display: inline-flex; align-items: center; gap: 8px;
+            background: linear-gradient(115deg, #00b34a, #00e676);
+            padding: 8px 18px; border-radius: 60px;
+            font-weight: 900; font-size: 0.78rem; letter-spacing: 1.5px;
+            color: #03170e; text-transform: uppercase;
+            animation: liveBlink 1.3s infinite ease-in-out;
+            border: 1px solid rgba(0, 0, 0, 0.15);
+        }
+
+        .live-badge i { font-size: 0.62rem; }
+
+        @keyframes liveBlink {
+            0% { box-shadow: 0 6px 18px -4px rgba(0,230,118,0.7), 0 0 0 0 rgba(0,230,118,0.55); filter: brightness(1); transform: scale(1); }
+            50% { box-shadow: 0 8px 26px -3px rgba(0,255,128,0.95), 0 0 0 8px rgba(0,230,118,0); filter: brightness(1.25); transform: scale(1.03); }
+            100% { box-shadow: 0 6px 18px -4px rgba(0,230,118,0.7), 0 0 0 0 rgba(0,230,118,0); filter: brightness(1); transform: scale(1); }
+        }
+
+        .market-clock {
+            display: inline-flex; align-items: center; gap: 8px;
+            font-size: 0.78rem; color: #9cd6b6; font-weight: 500;
+            background: rgba(0, 230, 118, 0.08);
+            border: 1px solid rgba(0, 230, 118, 0.25);
+            padding: 7px 14px; border-radius: 40px; flex-wrap: wrap;
+        }
+
+        .market-clock i { color: var(--green-1); }
+
+        .dot-live {
+            width: 7px; height: 7px; border-radius: 50%;
+            background: var(--green-1);
+            box-shadow: 0 0 8px var(--green-1), 0 0 14px rgba(0,230,118,0.6);
+            display: inline-block; animation: pulseDot 1s infinite;
+        }
+
+        @keyframes pulseDot { 0%,100% { opacity: 1; } 50% { opacity: 0.35; } }
+
+        /* ===== HEADER ===== */
+        .header {
+            display: flex; align-items: center; gap: 16px;
+            flex-wrap: wrap; margin-bottom: 20px;
+        }
+
+        .logo-wrapper {
+            flex-shrink: 0; width: 68px; height: 68px; border-radius: 20px;
+            background: linear-gradient(145deg, #072a1b, #041a10);
+            box-shadow: 0 12px 22px -8px rgba(0,230,118,0.55), 0 0 0 1px rgba(0,230,118,0.35) inset;
+            padding: 5px; display: flex; align-items: center; justify-content: center;
+            border: 1px solid rgba(0, 230, 118, 0.45);
+            transition: transform 0.25s ease;
+        }
+
+        .logo-wrapper:hover { transform: scale(1.05); }
+
+        .logo-wrapper img {
+            width: 100%; height: 100%;
+            object-fit: contain; border-radius: 15px; display: block;
+        }
+
+        .title-section h1 {
+            font-size: 2rem; font-weight: 900; letter-spacing: -0.03em; line-height: 1.05;
+            background: linear-gradient(130deg, #ffffff 20%, #7dffb8 90%);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 30px rgba(0, 230, 118, 0.25);
+        }
+
+        .title-section .subhead {
+            font-size: 0.9rem; color: var(--text-dim);
+            margin-top: 5px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+        }
+
+        .title-section .subhead i { color: var(--green-1); font-size: 0.95rem; }
+
+        .verified-tag {
+            font-size: 0.62rem; background: rgba(0, 230, 118, 0.14);
+            border: 1px solid rgba(0, 230, 118, 0.5);
+            padding: 2px 8px; border-radius: 30px;
+            color: #7dffb8; font-weight: 700;
+            display: inline-flex; align-items: center; gap: 3px; letter-spacing: 0.3px;
+        }
+
+        /* ===== HERO TEXT ===== */
+        .hero-text { margin-bottom: 16px; }
+
+        .hero-text h2 {
+            font-size: 1.75rem; font-weight: 800; letter-spacing: -0.025em;
+            margin-bottom: 12px; line-height: 1.22;
+            background: linear-gradient(135deg, #f4fff9, #8fffc4);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-text p {
+            font-size: 0.95rem; line-height: 1.65;
+            color: #a7c3b5; margin-bottom: 14px; max-width: 780px;
+        }
+
+        .hero-text p strong { color: #b7ffd4; font-weight: 700; }
+
+        .badge-group { display: flex; flex-wrap: wrap; gap: 8px; }
+
+        .badge {
+            background: rgba(0, 230, 118, 0.09);
+            border: 1px solid rgba(0, 230, 118, 0.28);
+            padding: 6px 13px; border-radius: 60px;
+            font-size: 0.76rem; font-weight: 600; color: #9ef5c4;
+            display: flex; align-items: center; gap: 6px;
+        }
+
+        .badge i { color: var(--green-1); font-size: 0.72rem; }
+
+        /* ===== TELEGRAM BUTTONS (ABOVE MARKET) ===== */
+        .telegram-section {
+            display: flex; flex-wrap: wrap; justify-content: center;
+            gap: 14px; margin: 18px 0 22px;
+        }
+
+        .tg-btn {
+            display: inline-flex; align-items: center; justify-content: center;
+            gap: 12px; flex: 1 1 260px; max-width: 340px;
+            background: linear-gradient(115deg, #00b34a, #00e676);
+            color: #03170e; font-weight: 900; font-size: 1.05rem;
+            padding: 15px 26px; border-radius: 60px;
+            text-decoration: none; letter-spacing: 0.3px;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            transition: transform 0.16s, filter 0.2s;
+            animation: tgBlink 1.4s infinite ease-in-out;
+            cursor: pointer;
+        }
+
+        .tg-btn i { font-size: 1.35rem; }
+
+        .tg-btn.secondary {
+            background: linear-gradient(115deg, #00a843, #00ff88);
+            animation-delay: 0.15s;
+        }
+
+        @keyframes tgBlink {
+            0% { filter: brightness(1); box-shadow: 0 12px 26px -8px rgba(0,230,118,0.75), 0 0 0 2px rgba(255,255,255,0.1) inset; }
+            50% { filter: brightness(1.22); box-shadow: 0 18px 38px -6px rgba(0,255,140,1), 0 0 0 5px rgba(0,230,118,0.35) inset; }
+            100% { filter: brightness(1); box-shadow: 0 12px 26px -8px rgba(0,230,118,0.75), 0 0 0 2px rgba(255,255,255,0.1) inset; }
+        }
+
+        .tg-btn:hover {
+            transform: translateY(-3px) scale(1.02);
+            animation-play-state: paused;
+            filter: brightness(1.15);
+        }
+
+        /* ===== MARKET PANELS ===== */
+        .market-wrap {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+            margin-bottom: 18px;
+        }
+
+        .market-panel {
+            background: linear-gradient(150deg, #071d13, #0a2a1b);
+            border-radius: 20px;
+            padding: 16px 18px;
+            border: 1px solid rgba(0, 230, 118, 0.22);
+            box-shadow: 0 16px 32px -16px #00000088, 0 0 0 1px rgba(0, 230, 118, 0.08) inset;
+        }
+
+        .market-panel-title {
+            display: flex; align-items: center; justify-content: space-between;
+            margin-bottom: 10px; font-size: 0.68rem;
+            letter-spacing: 1.6px; text-transform: uppercase;
+            color: #63a582; font-weight: 800;
+        }
+
+        .market-panel-title i { color: var(--green-1); margin-right: 4px; }
+
+        .market-panel-title .live-dot {
+            display: flex; align-items: center; gap: 5px;
+            color: var(--green-1); font-size: 0.62rem;
+        }
+
+        .market-row {
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 9px 3px;
+            border-bottom: 1px solid rgba(0, 230, 118, 0.07);
+            transition: background 0.2s;
+        }
+
+        .market-row:last-child { border-bottom: none; }
+        .market-row:hover { background: rgba(0, 230, 118, 0.05); border-radius: 8px; }
+
+        .market-name {
+            display: flex; align-items: center; gap: 10px;
+            font-weight: 700; font-size: 0.88rem;
+        }
+
+        .market-name .flag {
+            width: 28px; height: 28px; border-radius: 8px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 0.62rem; font-weight: 900;
+            background: rgba(0, 230, 118, 0.12);
+            border: 1px solid rgba(0, 230, 118, 0.35);
+            color: #7dffb8; flex-shrink: 0;
+        }
+
+        .market-name .flag.fx {
+            background: rgba(255, 200, 0, 0.1);
+            border-color: rgba(255, 200, 0, 0.35);
+            color: #ffd95e;
+        }
+
+        .market-name small {
+            display: block; font-size: 0.6rem; font-weight: 500;
+            color: #6c8f7a; letter-spacing: 0.4px; margin-top: 1px;
+        }
+
+        .market-price {
+            text-align: right; font-weight: 800;
+            font-size: 0.9rem; letter-spacing: -0.01em;
+        }
+
+        .market-change {
+            font-size: 0.68rem; font-weight: 700; margin-top: 2px;
+            display: flex; align-items: center; justify-content: flex-end; gap: 3px;
+        }
+
+        .up { color: #00e676; }
+        .down { color: #ff5b6e; }
+
+        /* ===== COMPACT FEATURES STRIP ===== */
+        .features-strip {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+
+        .feature-mini {
+            background: rgba(9, 28, 19, 0.7);
+            border: 1px solid rgba(0, 230, 118, 0.16);
+            border-radius: 14px;
+            padding: 12px 14px;
+            display: flex; align-items: center; gap: 10px;
+            transition: border-color 0.2s, transform 0.2s;
+        }
+
+        .feature-mini:hover {
+            border-color: rgba(0, 230, 118, 0.5);
+            transform: translateY(-2px);
+        }
+
+        .feature-mini i {
+            font-size: 1.05rem;
+            color: var(--green-1);
+            width: 28px; height: 28px;
+            border-radius: 8px;
+            background: rgba(0, 230, 118, 0.1);
+            display: flex; align-items: center; justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .feature-mini span {
+            font-size: 0.78rem; font-weight: 600;
+            color: #d6ffe6; line-height: 1.2;
+        }
+
+        /* ===== FOOTER ===== */
+        .footer-note {
+            text-align: center; font-size: 0.76rem;
+            color: #5f7a6b; margin-top: 18px;
+            border-top: 1px solid rgba(0, 230, 118, 0.1);
+            padding-top: 14px; letter-spacing: 0.2px; line-height: 1.6;
+        }
+
+        .footer-note i { color: var(--green-1); margin-right: 4px; }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 800px) {
+            .landing-container { padding: 20px 18px 24px; border-radius: 24px; }
+            .title-section h1 { font-size: 1.6rem; }
+            .hero-text h2 { font-size: 1.4rem; }
+            .market-wrap { grid-template-columns: 1fr; }
+            .features-strip { grid-template-columns: repeat(2, 1fr); }
+            .top-live-bar { justify-content: center; }
+        }
+
+        @media (max-width: 480px) {
+            .header { gap: 12px; }
+            .logo-wrapper { width: 56px; height: 56px; }
+            .title-section h1 { font-size: 1.4rem; }
+            .hero-text h2 { font-size: 1.25rem; }
+            .tg-btn { font-size: 0.95rem; padding: 13px 20px; }
+            .live-badge { font-size: 0.7rem; padding: 7px 14px; }
+            .market-clock { font-size: 0.7rem; padding: 6px 12px; }
+            .market-name { font-size: 0.82rem; }
+            .market-price { font-size: 0.85rem; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .tg-btn, .live-badge, .dot-live { animation: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="landing-container">
+
+        <!-- ===== TOP BLINKING LIVE BAR ===== -->
+        <div class="top-live-bar">
+            <div class="live-badge">
+                <i class="fas fa-circle"></i> LIVE MARKET
+            </div>
+            <div class="market-clock">
+                <span class="dot-live"></span>
+                <i class="fas fa-clock"></i>
+                <span id="liveClock">09:32:15 IST</span>
+                <span style="color:#2f4a3b;">|</span>
+                <span style="color:var(--green-1); font-weight:700;">NSE · BSE · FOREX</span>
+            </div>
+        </div>
+
+        <!-- ===== HEADER / LOGO ===== -->
+        <div class="header">
+            <div class="logo-wrapper">
+                <img src="https://i.ibb.co/8RscsLv/logo.png"
+                     alt="Pankaj Bhardwaj logo"
+                     onerror="this.onerror=null; this.src='https://cdn-icons-png.flaticon.com/512/2933/2933199.png';">
+            </div>
+            <div class="title-section">
+                <h1>Pankaj Bhardwaj</h1>
+                <div class="subhead">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Stock Market Analysis &amp; Insights</span>
+                    <span class="verified-tag"><i class="fas fa-check-circle"></i> Verified</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== HERO TEXT ===== -->
+        <div class="hero-text">
+            <h2>Trade Smarter, Not Harder</h2>
+            <p>
+                Daily market analysis, technical setups and high-probability trade ideas covering
+                <strong>Indian equities</strong> (Nifty, BankNifty, Sensex) and <strong>major Forex pairs</strong>
+                (USD/INR, EUR/USD, GBP/USD) — real-time updates, education and a serious trader community.
+            </p>
+            <div class="badge-group">
+                <div class="badge"><i class="fas fa-check-circle"></i> Nifty / BankNifty</div>
+                <div class="badge"><i class="fas fa-check-circle"></i> Forex Pairs</div>
+                <div class="badge"><i class="fas fa-check-circle"></i> Options Strategies</div>
+                <div class="badge"><i class="fas fa-check-circle"></i> Live Q&amp;A</div>
+            </div>
+        </div>
+
+        <!-- ===== TWO BLINKING TELEGRAM BUTTONS (ABOVE MARKET) ===== -->
+        <div class="telegram-section">
+            <a href="https://t.me/+-aPxrNO1CO84YTg1" class="tg-btn" target="_blank" rel="noopener noreferrer">
+                <i class="fab fa-telegram-plane"></i> Join Telegram Channel
+            </a>
+            <a href="https://t.me/+-aPxrNO1CO84YTg1" class="tg-btn secondary" target="_blank" rel="noopener noreferrer">
+                <i class="fab fa-telegram"></i> Get Free Analysis
+            </a>
+        </div>
+
+        <!-- ===== MARKET PANELS: INDIAN + FOREX ===== -->
+        <div class="market-wrap">
+
+            <!-- Indian market -->
+            <div class="market-panel">
+                <div class="market-panel-title">
+                    <span><i class="fas fa-flag"></i> Indian Market</span>
+                    <span class="live-dot"><span class="dot-live"></span> LIVE</span>
+                </div>
+
+                <div class="market-row">
+                    <div class="market-name">
+                        <span class="flag">IN</span>
+                        <div>Nifty 50<small>NSE · Index</small></div>
+                    </div>
+                    <div>
+                        <div class="market-price">24,312.85</div>
+                        <div class="market-change up"><i class="fas fa-arrow-trend-up"></i> +0.62%</div>
+                    </div>
+                </div>
+
+                <div class="market-row">
+                    <div class="market-name">
+                        <span class="flag">IN</span>
+                        <div>BankNifty<small>NSE · Banking</small></div>
+                    </div>
+                    <div>
+                        <div class="market-price">51,674.20</div>
+                        <div class="market-change up"><i class="fas fa-arrow-trend-up"></i> +0.88%</div>
+                    </div>
+                </div>
+
+                <div class="market-row">
+                    <div class="market-name">
+                        <span class="flag">IN</span>
+                        <div>Sensex<small>BSE · Index</small></div>
+                    </div>
+                    <div>
+                        <div class="market-price">79,842.10</div>
+                        <div class="market-change up"><i class="fas fa-arrow-trend-up"></i> +0.47%</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Forex market -->
+            <div class="market-panel">
+                <div class="market-panel-title">
+                    <span><i class="fas fa-globe"></i> Forex Market</span>
+                    <span class="live-dot"><span class="dot-live"></span> LIVE</span>
+                </div>
+
+                <div class="market-row">
+                    <div class="market-name">
+                        <span class="flag fx">FX</span>
+                        <div>USD / INR<small>Forex · Spot</small></div>
+                    </div>
+                    <div>
+                        <div class="market-price">83.612</div>
+                        <div class="market-change down"><i class="fas fa-arrow-trend-down"></i> -0.12%</div>
+                    </div>
+                </div>
+
+                <div class="market-row">
+                    <div class="market-name">
+                        <span class="flag fx">FX</span>
+                        <div>EUR / USD<small>Forex · Major</small></div>
+                    </div>
+                    <div>
+                        <div class="market-price">1.0842</div>
+                        <div class="market-change up"><i class="fas fa-arrow-trend-up"></i> +0.21%</div>
+                    </div>
+                </div>
+
+                <div class="market-row">
+                    <div class="market-name">
+                        <span class="flag fx">FX</span>
+                        <div>GBP / USD<small>Forex · Major</small></div>
+                    </div>
+                    <div>
+                        <div class="market-price">1.2673</div>
+                        <div class="market-change up"><i class="fas fa-arrow-trend-up"></i> +0.09%</div>
+                    </div>
+                </div>
+
+                <div class="market-row">
+                    <div class="market-name">
+                        <span class="flag fx">FX</span>
+                        <div>USD / JPY<small>Forex · Major</small></div>
+                    </div>
+                    <div>
+                        <div class="market-price">151.48</div>
+                        <div class="market-change down"><i class="fas fa-arrow-trend-down"></i> -0.18%</div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- ===== COMPACT FEATURES STRIP ===== -->
+        <div class="features-strip">
+            <div class="feature-mini">
+                <i class="fas fa-chart-line"></i>
+                <span>Daily Analysis</span>
+            </div>
+            <div class="feature-mini">
+                <i class="fas fa-bolt"></i>
+                <span>Live Setups</span>
+            </div>
+            <div class="feature-mini">
+                <i class="fas fa-graduation-cap"></i>
+                <span>Learning Hub</span>
+            </div>
+            <div class="feature-mini">
+                <i class="fas fa-globe"></i>
+                <span>Indian + Forex</span>
+            </div>
+        </div>
+
+        <!-- ===== FOOTER ===== -->
+        <div class="footer-note">
+            <i class="fas fa-shield-alt"></i> Educational purposes only. Trading involves risk. Do your own research before investing.
+            <br>
+            <span style="color:#3f5a4c;">© 2025 Pankaj Bhardwaj · All rights reserved.</span>
+        </div>
+
+    </div>
+
+    <!-- Live IST clock -->
+    <script>
+        (function () {
+            function updateClock() {
+                const el = document.getElementById('liveClock');
+                if (!el) return;
+                const now = new Date();
+                const ist = new Date(now.getTime() + (5.5 * 60 * 60 * 1000) + (now.getTimezoneOffset() * 60 * 1000));
+                const pad = (n) => String(n).padStart(2, '0');
+                el.textContent = `${pad(ist.getHours())}:${pad(ist.getMinutes())}:${pad(ist.getSeconds())} IST`;
+            }
+            updateClock();
+            setInterval(updateClock, 1000);
+        })();
+    </script>
+</body>
+</html>
